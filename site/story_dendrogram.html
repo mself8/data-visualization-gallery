@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가장 굵은 가지 · 세계 계통수</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">Gapminder / World Bank · 2007 · 142개국의 계통수</p>
+  <h1 class="headline">가장 굵은 가지는 <span class="accent">아프리카</span>다</h1>
+  <p class="subtitle">가운데는 세계, 다섯 갈래는 대륙, 잎 하나가 한 나라다. 잎의 크기는 <b>인구</b>.
+  스크롤하며 가지를 하나씩 따라가고, 잎 위에 마우스를 올려 142개국을 직접 살펴보세요.</p>
+</div></section>
+
+<div class="scrolly">
+  <figure><div id="chart"></div></figure>
+  <div class="steps">
+    <div class="step"><div class="card"><h3>한 그루로 그린 세계</h3>
+      <p>가운데가 세계, 다섯 갈래가 대륙, 잎 하나가 한 나라다. 잎의 크기는 <b>인구</b> — 142개국이 이렇게 한 나무에 매달려 있다.</p></div></div>
+    <div class="step"><div class="card"><h3>가장 굵은 가지, 아프리카</h3>
+      <p>잎 <span class="num">52개</span>. 나라 수로 세면 아프리카가 단연 최대 가지다 — 세계에서 가장 붐비는 갈래다.</p></div></div>
+    <div class="step"><div class="card"><h3>무게가 실린 가지, 아시아</h3>
+      <p>나라 수는 <span class="num">33개</span>로 아프리카에 밀리지만, <b>중국·인도</b>라는 두 개의 거대한 잎이 달렸다 — 인구로는 가장 무거운 가지.</p></div></div>
+    <div class="step"><div class="card"><h3>가장 가는 가지, 오세아니아</h3>
+      <p>잎은 단 <span class="num">2개</span> — 호주와 뉴질랜드뿐이다. 아프리카의 <span class="num">1/26</span> 굵기에 그친다.</p></div></div>
+    <div class="step"><div class="card"><h3>이제 잎을 짚어 보세요</h3>
+      <p>잎 <b>아무거나 마우스로</b> 올려 보세요. 그 나라의 대륙과 인구가 툴팁으로 뜹니다 — 큰 점부터 짚으면 익숙한 나라가 보일 거예요.</p></div></div>
+  </div>
+</div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">142개국을 대륙으로 묶으면 <b>아프리카가 52개국</b>으로 가장 큰 가지를 이룬다 —
+  오세아니아(2개국)의 26배. '나라 수'로 본 세계는 이렇게 기울어 있다.</p>
+  <p class="caption">방사형 계통수(radial dendrogram): 중심에서 대륙으로, 다시 국가로 가지가 갈라진다.
+  잎 색은 대륙, 크기는 인구. 한눈에 붐비지 않도록 각 대륙의 대국과 한국에만 이름을 붙였다(나머지는 hover로 확인).</p>
+  <p class="source">출처: Gapminder / World Bank (plotly datasets, 2007) · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>The Collapse of Insects — Reuters Graphics (Janicki, Dickie, Scarr), IIB Awards 2023 (Gold)</b></p>
+</div></section>
+
+<script type="module">
+import { renderDendrogram } from "./pieces/dendrogram.js";
+import scrollama from "https://esm.sh/scrollama@3";
+const data = await fetch("../output/data/gapminder.json").then(r => r.json());
+const api = renderDendrogram(document.querySelector("#chart"), data);
+
+const STEPS = [
+  { focus: "all",         annos: ["africa"] },
+  { focus: ["아프리카"],   annos: ["africa"] },
+  { focus: ["아시아"],     annos: [] },
+  { focus: ["오세아니아"], annos: [] },
+  { focus: "all",         annos: ["africa"] },
+];
+const scroller = scrollama();
+scroller.setup({ step: ".step", offset: 0.62 })
+  .onStepEnter(({ element, index }) => { element.classList.add("is-active"); api.focus(STEPS[index].focus); api.annotations(STEPS[index].annos); })
+  .onStepExit(({ element }) => element.classList.remove("is-active"));
+window.addEventListener("resize", scroller.resize);
+</script>
+</body>
+</html>

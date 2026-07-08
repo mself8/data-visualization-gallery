@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두 회사가 시장을 쥐고 있다 · 시가총액 마켓맵</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">KRX · 시가총액 상위 45 · 최근 거래일</p>
+  <h1 class="headline">두 회사가 <span class="accent">시장의 절반</span>을 쥐고 있다</h1>
+  <p class="subtitle">칸의 크기는 시가총액, 색은 그날의 등락률
+  (<b style="color:#c92a2a">빨강</b> 상승 · <b style="color:#1c6dd0">파랑</b> 하락).
+  거대한 두 칸이 화면을 압도한다.</p>
+</div></section>
+
+<div class="viz"><div id="chart"></div></div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">시가총액은 곧 <b>무게중심</b>이다. 한국 증시의 무게는 반도체 두 곳에 쏠려 있고,
+  그래서 이들의 등락이 곧 시장의 표정이 된다.</p>
+  <p class="caption">상위 45개 상장사, 시총 합계 약 5,300조 원. 상위 5개가 전체의 72%.</p>
+  <p class="source">출처: KRX / FinanceDataReader · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>Map of the Market — Martin Wattenberg (SmartMoney, 1998)</b> · 트리맵의 정전</p>
+</div></section>
+
+<script type="module">
+import { renderMarketmap } from "./pieces/marketmap.js";
+const data = await fetch("../output/data/marketmap.json").then(r => r.json());
+renderMarketmap(document.querySelector("#chart"), data);
+</script>
+</body>
+</html>

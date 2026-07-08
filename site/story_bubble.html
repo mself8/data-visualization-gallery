@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부유할수록 오래 산다 · 세계 개발지표 버블</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">World Bank / Gapminder · 2007</p>
+  <h1 class="headline">부유할수록 <span class="accent">오래 산다</span></h1>
+  <p class="subtitle">가로축은 1인당 소득(로그), 세로축은 기대수명, 원의 크기는 인구, 색은 대륙.
+  한스 로슬링의 그 유명한 그림을 실제 데이터로 다시 그렸다.</p>
+</div></section>
+
+<div class="viz"><div id="chart"></div></div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">소득과 수명은 분명히 함께 오른다. 그러나 곡선 위/아래의 <b>예외</b>들 —
+  같은 소득에서 더 오래, 혹은 더 짧게 사는 나라들 — 이 진짜 이야기다.</p>
+  <p class="caption">원이 클수록 인구가 많다. 인구 상위 국가와 한국을 라벨로 표시했다.</p>
+  <p class="source">출처: Gapminder / World Bank (plotly datasets, 2007) · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>Gapminder — Hans Rosling</b> (데이터 시각화의 정전적 원류)</p>
+</div></section>
+
+<script type="module">
+import { renderBubble } from "./pieces/bubble.js";
+const data = await fetch("../output/data/gapminder.json").then(r => r.json());
+renderBubble(document.querySelector("#chart"), data);
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코스피의 리듬 · 월별 수익률 히트맵</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">KOSPI · 2015 → 2026 · 월별 등락률</p>
+  <h1 class="headline">코스피의 <span class="accent">리듬</span></h1>
+  <p class="subtitle">한 칸이 한 달. <b style="color:#c92a2a">빨강</b>은 오른 달, <b style="color:#1c6dd0">파랑</b>은 내린 달.
+  12년의 등락을 한 장에 펼치면, 위기와 광풍이 색의 무늬로 드러난다.</p>
+</div></section>
+
+<div class="viz"><div id="chart"></div></div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">폭락은 <b>한 칸</b>에 담기지만, 회복은 여러 칸에 걸쳐 번진다.
+  2020년 코로나, 2022년 약세장, 2026년 AI 광풍 — 시장의 리듬은 반복된다.</p>
+  <p class="caption">숫자는 특히 크게 움직인 달(±8% 이상)만 표시했다. 색은 −15%~+15% 구간에서 진해진다.</p>
+  <p class="source">출처: KRX / FinanceDataReader · KOSPI 지수 · 제작 정송윤</p>
+</div></section>
+
+<script type="module">
+import { renderHeatmap } from "./pieces/heatmap.js";
+const data = await fetch("../output/data/kospi_heatmap.json").then(r => r.json());
+renderHeatmap(document.querySelector("#chart"), data);
+</script>
+</body>
+</html>

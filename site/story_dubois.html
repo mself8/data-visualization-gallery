@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인구는 아시아에, 부는 서구에 · 뒤부아 방사형 막대</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">Gapminder · 2007 · W.E.B. 뒤부아 헌정</p>
+  <h1 class="headline">인구의 24%가, 부의 <span class="accent">60%</span>를 쥔다</h1>
+  <p class="subtitle">대륙마다 방사형 막대 두 개. 진한 막대는 세계 인구에서의 비중, 옅은 막대는 세계 소득(부)에서의 비중이다.
+  1900년 W.E.B. 뒤부아가 파리 만국박람회에서 선보인 도표 언어로 다시 그렸다. 스크롤하며 이야기를 따라가고, 막대 위에 마우스를 올려 보세요.</p>
+</div></section>
+
+<div class="scrolly">
+  <figure><div id="chart"></div></figure>
+  <div class="steps">
+    <div class="step"><div class="card"><h3>인구와 부, 따로 논다</h3>
+      <p>대륙마다 방사형 막대 두 개. 진한 막대는 <b>세계 인구</b>에서의 비중, 옅은 막대는 <b>세계 부(富)</b>에서의 비중이다. 두 막대가 어긋나는 만큼이 불평등이다.</p></div></div>
+    <div class="step"><div class="card"><h3>아시아 — 인구의 거인</h3>
+      <p>세계 인구의 <span class="num">61%</span>가 아시아에 산다. 진한 막대가 눈금을 압도한다. 그러나 부(富) 막대는 <span class="num">36%</span>에 그쳐, 인구만큼 뻗지 못한다.</p></div></div>
+    <div class="step"><div class="card"><h3>서구 — 부의 집중</h3>
+      <p>아메리카·유럽·오세아니아를 합쳐도 인구는 <span class="num">24%</span>. 그런데 부는 <span class="num">60%</span>다. 옅은 막대가 진한 막대를 훌쩍 앞지른다.</p></div></div>
+    <div class="step"><div class="card"><h3>아프리카 — 정반대의 그림</h3>
+      <p>세계 인구의 <span class="num">15%</span>가 사는 대륙, 그러나 부는 단 <span class="num">4%</span>. 진한 막대는 길게 뻗는데 옅은 막대는 안쪽에 웅크린다.</p></div></div>
+    <div class="step"><div class="card"><h3>직접 견줘 보세요</h3>
+      <p>막대 <b>아무거나 마우스로</b> 짚어 보세요. 그 대륙의 인구·부 비중과 1인당 GDP가 툴팁으로 뜹니다. 어느 대륙에서 두 막대가 가장 크게 어긋나나요?</p></div></div>
+  </div>
+</div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">아메리카·유럽·오세아니아, 이른바 ‘서구’는 세계 인구의 <b>24%</b>에 지나지 않지만 부의 <b>60%</b>를 차지한다.
+  반대로 아프리카는 인구의 <b>15%</b>를 이고도 부는 단 <b>4%</b>에 그친다.</p>
+  <p class="caption">막대 길이는 세계 전체(100%)에서 각 대륙이 차지하는 비중이다. 진한 막대=인구 비중,
+  옅은 막대=소득 비중(1인당 GDP×인구로 추산한 총소득). 안쪽 점선은 10–60% 눈금.</p>
+  <p class="source">출처: Gapminder / plotly (2007) · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>On Upward Mobility — Aaron Williams &amp; The Pudding, IIB Awards 2023 (Gold)</b></p>
+</div></section>
+
+<script type="module">
+import { renderDuBois } from "./pieces/dubois.js";
+import scrollama from "https://esm.sh/scrollama@3";
+const data = await fetch("../output/data/gapminder.json").then(r => r.json());
+const api = renderDuBois(document.querySelector("#chart"), data);
+
+const STEPS = [
+  { focus: "all", annos: ["west"] },
+  { focus: ["아시아"], annos: [] },
+  { focus: ["아메리카", "유럽", "오세아니아"], annos: ["west"] },
+  { focus: ["아프리카"], annos: ["africa"] },
+  { focus: "all", annos: ["west", "africa"] },
+];
+const scroller = scrollama();
+scroller.setup({ step: ".step", offset: 0.62 })
+  .onStepEnter(({ element, index }) => { element.classList.add("is-active"); api.focus(STEPS[index].focus); api.annotations(STEPS[index].annos); })
+  .onStepExit(({ element }) => element.classList.remove("is-active"));
+window.addEventListener("resize", scroller.resize);
+</script>
+</body>
+</html>

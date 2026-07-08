@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대장주 자리가 뒤집혔다 · 성장률 순위 레이스</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">KRX · 2015 → 2026 · 성장률 순위</p>
+  <h1 class="headline">대장주 자리가 <span class="accent">뒤집혔다</span></h1>
+  <p class="subtitle">2015년 초 각 종목에 100을 넣었다면, 매년 말 누적 성장률로 매긴 순위.
+  반도체가 10년 만에 한국 증시의 서열을 갈아치웠다.</p>
+</div></section>
+
+<div class="scrolly">
+  <figure><div id="chart"></div></figure>
+  <div class="steps">
+    <div class="step"><div class="card">
+      <h3>10년 전, 선두는 삼성전자</h3>
+      <p>2015년 누적 성장률 상위권은 익숙한 이름들. 삼성전자가 대장주 자리를 지키고 있었다.</p>
+    </div></div>
+    <div class="step"><div class="card">
+      <h3>SK하이닉스는 중위권 출발</h3>
+      <p>메모리 사이클의 부침 속에 SK하이닉스는 한동안 <span class="num">중위권</span>에 머물렀다.</p>
+    </div></div>
+    <div class="step"><div class="card">
+      <h3>그리고 순위가 뒤집혔다</h3>
+      <p>AI·HBM 슈퍼사이클이 판을 바꿨다. SK하이닉스는 <span class="num">45.8배</span>로 <span class="num">1위</span>에 등극.</p>
+    </div></div>
+    <div class="step"><div class="card">
+      <h3>조용한 2위, 삼성전기</h3>
+      <p>스포트라이트 밖에서 <span class="num">30배</span>. 삼성전기가 반도체 3인방의 한 축으로 올라섰다.</p>
+    </div></div>
+    <div class="step"><div class="card">
+      <h3>최종 순위: 반도체의 시대</h3>
+      <p>상위권을 SK하이닉스·삼성전기·삼성전자가 장악했다. 10년의 서열 이동이 한 장에 담긴다.</p>
+    </div></div>
+  </div>
+</div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">순위는 "무엇이 컸나"가 아니라 <b>"무엇이 빨리 자랐나"</b>를 말한다.
+  지난 10년, 그 답은 대부분 반도체였다.</p>
+  <p class="caption">방법: 각 종목의 2015년 초 수정주가를 100으로 두고, 매년 말 누적 성장 배수를 계산해 12개 대형주 안에서 순위를 매겼다.</p>
+  <p class="source">출처: KRX / FinanceDataReader · 수정주가 기준 · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>Thunder Roads — Joey Cherdarchuk, IIB Awards 2022 (Gold)</b></p>
+</div></section>
+
+<script type="module">
+import { initRankRace } from "./pieces/rank_race.js";
+import scrollama from "https://esm.sh/scrollama@3";
+
+const data = await fetch("../output/data/growth_rank.json").then(r => r.json());
+const api = initRankRace(document.querySelector("#chart"), data);
+
+const STEPS = [
+  { focus: ["삼성전자"],              annos: ["samsung"] },
+  { focus: ["삼성전자", "SK하이닉스"], annos: ["sk-start"] },
+  { focus: ["SK하이닉스"],            annos: ["sk-end"] },
+  { focus: ["삼성전기"],              annos: ["sem"] },
+  { focus: "all",                    annos: ["sk-end", "sem", "samsung"] },
+];
+
+const scroller = scrollama();
+scroller.setup({ step: ".step", offset: 0.62 })
+  .onStepEnter(({ element, index }) => {
+    element.classList.add("is-active");
+    api.focus(STEPS[index].focus);
+    api.annotations(STEPS[index].annos);
+  })
+  .onStepExit(({ element }) => element.classList.remove("is-active"));
+window.addEventListener("resize", scroller.resize);
+</script>
+</body>
+</html>

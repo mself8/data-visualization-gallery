@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>점을 모으면 보이는 것 · 지진 헥스빈 지도</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">USGS · 최근 30일 · 규모 2.5+</p>
+  <h1 class="headline">점을 모으니, 지구가 흔들리는 <span class="accent">자리</span>가 드러난다</h1>
+  <p class="subtitle">지진 <b><span id="cnt">…</span>개</b>를 육각 격자에 모아 <b>밀도</b>로 칠했다.
+  한 칸에 겹친 지진이 많을수록 짙은 빨강 — 흩어진 듯한 점들이 <b>하나의 테두리</b>로 뭉친다.</p>
+</div></section>
+
+<div class="viz"><div id="chart"></div></div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">지진은 무작위가 아니다. 밀도로 보면 태평양을 두른 <b>불의 고리</b>가 선명해진다 —
+  지구가 흔들림을 쏟아내는 <b>지각판의 이음새</b>다.</p>
+  <p class="caption">육각형 한 칸(반지름 9px)에 들어온 지진 수로 색을 정했다. 옅은 노랑=드묾, 짙은 빨강=밀집.
+  낱낱의 점을 격자로 모으면 겹침이 밀도가 되어, 하나하나로는 안 보이던 띠가 떠오른다.
+  규모 2.5 이상만 표시하며 데이터는 열 때마다 최신으로 갱신된다.</p>
+  <p class="source">출처: USGS Earthquake Catalog · 지도: Natural Earth · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>kepler.gl — Shan He & Uber Visualization team, IIB Awards 2018 (Gold)</b></p>
+</div></section>
+
+<script type="module">
+import { renderHexQuake } from "./pieces/hexquake.js";
+const [data, world] = await Promise.all([
+  fetch("../output/data/earthquakes.json").then(r => r.json()),
+  fetch("../output/data/countries-110m.json").then(r => r.json()),
+]);
+document.getElementById("cnt").textContent = data.count.toLocaleString();
+renderHexQuake(document.querySelector("#chart"), data, world);
+</script>
+</body>
+</html>

@@ -1,0 +1,825 @@
+{
+  "metric": "2015년 초 대비 누적 수익률 순위",
+  "source": "KRX / FinanceDataReader (수정주가)",
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "n": 12,
+  "series": [
+    {
+      "name": "SK하이닉스",
+      "values": [
+        {
+          "date": 2015,
+          "rank": 11,
+          "mult": 0.64
+        },
+        {
+          "date": 2016,
+          "rank": 7,
+          "mult": 0.94
+        },
+        {
+          "date": 2017,
+          "rank": 7,
+          "mult": 1.6
+        },
+        {
+          "date": 2018,
+          "rank": 7,
+          "mult": 1.27
+        },
+        {
+          "date": 2019,
+          "rank": 5,
+          "mult": 1.97
+        },
+        {
+          "date": 2020,
+          "rank": 6,
+          "mult": 2.48
+        },
+        {
+          "date": 2021,
+          "rank": 6,
+          "mult": 2.74
+        },
+        {
+          "date": 2022,
+          "rank": 6,
+          "mult": 1.57
+        },
+        {
+          "date": 2023,
+          "rank": 3,
+          "mult": 2.96
+        },
+        {
+          "date": 2024,
+          "rank": 2,
+          "mult": 3.64
+        },
+        {
+          "date": 2025,
+          "rank": 1,
+          "mult": 13.63
+        },
+        {
+          "date": 2026,
+          "rank": 1,
+          "mult": 45.82
+        }
+      ],
+      "final_rank": 1,
+      "final_mult": 45.8
+    },
+    {
+      "name": "삼성전기",
+      "values": [
+        {
+          "date": 2015,
+          "rank": 3,
+          "mult": 1.13
+        },
+        {
+          "date": 2016,
+          "rank": 9,
+          "mult": 0.92
+        },
+        {
+          "date": 2017,
+          "rank": 4,
+          "mult": 1.8
+        },
+        {
+          "date": 2018,
+          "rank": 4,
+          "mult": 1.86
+        },
+        {
+          "date": 2019,
+          "rank": 2,
+          "mult": 2.25
+        },
+        {
+          "date": 2020,
+          "rank": 4,
+          "mult": 3.21
+        },
+        {
+          "date": 2021,
+          "rank": 3,
+          "mult": 3.56
+        },
+        {
+          "date": 2022,
+          "rank": 4,
+          "mult": 2.35
+        },
+        {
+          "date": 2023,
+          "rank": 6,
+          "mult": 2.76
+        },
+        {
+          "date": 2024,
+          "rank": 4,
+          "mult": 2.23
+        },
+        {
+          "date": 2025,
+          "rank": 3,
+          "mult": 4.59
+        },
+        {
+          "date": 2026,
+          "rank": 2,
+          "mult": 30.16
+        }
+      ],
+      "final_rank": 2,
+      "final_mult": 30.2
+    },
+    {
+      "name": "삼성전자",
+      "values": [
+        {
+          "date": 2015,
+          "rank": 7,
+          "mult": 0.95
+        },
+        {
+          "date": 2016,
+          "rank": 3,
+          "mult": 1.35
+        },
+        {
+          "date": 2017,
+          "rank": 3,
+          "mult": 1.92
+        },
+        {
+          "date": 2018,
+          "rank": 5,
+          "mult": 1.45
+        },
+        {
+          "date": 2019,
+          "rank": 3,
+          "mult": 2.1
+        },
+        {
+          "date": 2020,
+          "rank": 5,
+          "mult": 3.05
+        },
+        {
+          "date": 2021,
+          "rank": 5,
+          "mult": 2.94
+        },
+        {
+          "date": 2022,
+          "rank": 5,
+          "mult": 2.08
+        },
+        {
+          "date": 2023,
+          "rank": 4,
+          "mult": 2.95
+        },
+        {
+          "date": 2024,
+          "rank": 6,
+          "mult": 2.0
+        },
+        {
+          "date": 2025,
+          "rank": 4,
+          "mult": 4.51
+        },
+        {
+          "date": 2026,
+          "rank": 3,
+          "mult": 11.05
+        }
+      ],
+      "final_rank": 3,
+      "final_mult": 11.1
+    },
+    {
+      "name": "셀트리온",
+      "values": [
+        {
+          "date": 2015,
+          "rank": 1,
+          "mult": 2.22
+        },
+        {
+          "date": 2016,
+          "rank": 1,
+          "mult": 2.96
+        },
+        {
+          "date": 2017,
+          "rank": 1,
+          "mult": 6.22
+        },
+        {
+          "date": 2018,
+          "rank": 1,
+          "mult": 6.37
+        },
+        {
+          "date": 2019,
+          "rank": 1,
+          "mult": 5.43
+        },
+        {
+          "date": 2020,
+          "rank": 1,
+          "mult": 10.96
+        },
+        {
+          "date": 2021,
+          "rank": 1,
+          "mult": 6.16
+        },
+        {
+          "date": 2022,
+          "rank": 1,
+          "mult": 5.18
+        },
+        {
+          "date": 2023,
+          "rank": 1,
+          "mult": 6.51
+        },
+        {
+          "date": 2024,
+          "rank": 1,
+          "mult": 6.34
+        },
+        {
+          "date": 2025,
+          "rank": 2,
+          "mult": 6.36
+        },
+        {
+          "date": 2026,
+          "rank": 4,
+          "mult": 6.51
+        }
+      ],
+      "final_rank": 4,
+      "final_mult": 6.5
+    },
+    {
+      "name": "KB금융",
+      "values": [
+        {
+          "date": 2015,
+          "rank": 8,
+          "mult": 0.92
+        },
+        {
+          "date": 2016,
+          "rank": 4,
+          "mult": 1.19
+        },
+        {
+          "date": 2017,
+          "rank": 5,
+          "mult": 1.76
+        },
+        {
+          "date": 2018,
+          "rank": 6,
+          "mult": 1.29
+        },
+        {
+          "date": 2019,
+          "rank": 7,
+          "mult": 1.32
+        },
+        {
+          "date": 2020,
+          "rank": 8,
+          "mult": 1.21
+        },
+        {
+          "date": 2021,
+          "rank": 9,
+          "mult": 1.53
+        },
+        {
+          "date": 2022,
+          "rank": 7,
+          "mult": 1.35
+        },
+        {
+          "date": 2023,
+          "rank": 10,
+          "mult": 1.5
+        },
+        {
+          "date": 2024,
+          "rank": 3,
+          "mult": 2.3
+        },
+        {
+          "date": 2025,
+          "rank": 5,
+          "mult": 3.46
+        },
+        {
+          "date": 2026,
+          "rank": 5,
+          "mult": 4.76
+        }
+      ],
+      "final_rank": 5,
+      "final_mult": 4.8
+    },
+    {
+      "name": "삼성SDI",
+      "values": [
+        {
+          "date": 2015,
+          "rank": 6,
+          "mult": 0.97
+        },
+        {
+          "date": 2016,
+          "rank": 8,
+          "mult": 0.93
+        },
+        {
+          "date": 2017,
+          "rank": 6,
+          "mult": 1.75
+        },
+        {
+          "date": 2018,
+          "rank": 3,
+          "mult": 1.87
+        },
+        {
+          "date": 2019,
+          "rank": 4,
+          "mult": 2.02
+        },
+        {
+          "date": 2020,
+          "rank": 2,
+          "mult": 5.37
+        },
+        {
+          "date": 2021,
+          "rank": 2,
+          "mult": 5.6
+        },
+        {
+          "date": 2022,
+          "rank": 2,
+          "mult": 5.05
+        },
+        {
+          "date": 2023,
+          "rank": 2,
+          "mult": 4.03
+        },
+        {
+          "date": 2024,
+          "rank": 5,
+          "mult": 2.12
+        },
+        {
+          "date": 2025,
+          "rank": 6,
+          "mult": 2.35
+        },
+        {
+          "date": 2026,
+          "rank": 6,
+          "mult": 3.82
+        }
+      ],
+      "final_rank": 6,
+      "final_mult": 3.8
+    },
+    {
+      "name": "기아",
+      "values": [
+        {
+          "date": 2015,
+          "rank": 5,
+          "mult": 1.01
+        },
+        {
+          "date": 2016,
+          "rank": 12,
+          "mult": 0.75
+        },
+        {
+          "date": 2017,
+          "rank": 12,
+          "mult": 0.64
+        },
+        {
+          "date": 2018,
+          "rank": 12,
+          "mult": 0.64
+        },
+        {
+          "date": 2019,
+          "rank": 10,
+          "mult": 0.85
+        },
+        {
+          "date": 2020,
+          "rank": 9,
+          "mult": 1.19
+        },
+        {
+          "date": 2021,
+          "rank": 8,
+          "mult": 1.57
+        },
+        {
+          "date": 2022,
+          "rank": 9,
+          "mult": 1.13
+        },
+        {
+          "date": 2023,
+          "rank": 7,
+          "mult": 1.91
+        },
+        {
+          "date": 2024,
+          "rank": 7,
+          "mult": 1.93
+        },
+        {
+          "date": 2025,
+          "rank": 7,
+          "mult": 2.33
+        },
+        {
+          "date": 2026,
+          "rank": 7,
+          "mult": 2.91
+        }
+      ],
+      "final_rank": 7,
+      "final_mult": 2.9
+    },
+    {
+      "name": "현대차",
+      "values": [
+        {
+          "date": 2015,
+          "rank": 10,
+          "mult": 0.88
+        },
+        {
+          "date": 2016,
+          "rank": 11,
+          "mult": 0.86
+        },
+        {
+          "date": 2017,
+          "rank": 11,
+          "mult": 0.92
+        },
+        {
+          "date": 2018,
+          "rank": 11,
+          "mult": 0.7
+        },
+        {
+          "date": 2019,
+          "rank": 12,
+          "mult": 0.71
+        },
+        {
+          "date": 2020,
+          "rank": 10,
+          "mult": 1.14
+        },
+        {
+          "date": 2021,
+          "rank": 10,
+          "mult": 1.24
+        },
+        {
+          "date": 2022,
+          "rank": 11,
+          "mult": 0.89
+        },
+        {
+          "date": 2023,
+          "rank": 11,
+          "mult": 1.2
+        },
+        {
+          "date": 2024,
+          "rank": 10,
+          "mult": 1.25
+        },
+        {
+          "date": 2025,
+          "rank": 9,
+          "mult": 1.75
+        },
+        {
+          "date": 2026,
+          "rank": 8,
+          "mult": 2.79
+        }
+      ],
+      "final_rank": 8,
+      "final_mult": 2.8
+    },
+    {
+      "name": "현대모비스",
+      "values": [
+        {
+          "date": 2015,
+          "rank": 4,
+          "mult": 1.03
+        },
+        {
+          "date": 2016,
+          "rank": 5,
+          "mult": 1.1
+        },
+        {
+          "date": 2017,
+          "rank": 10,
+          "mult": 1.1
+        },
+        {
+          "date": 2018,
+          "rank": 10,
+          "mult": 0.79
+        },
+        {
+          "date": 2019,
+          "rank": 9,
+          "mult": 1.07
+        },
+        {
+          "date": 2020,
+          "rank": 11,
+          "mult": 1.07
+        },
+        {
+          "date": 2021,
+          "rank": 11,
+          "mult": 1.06
+        },
+        {
+          "date": 2022,
+          "rank": 12,
+          "mult": 0.84
+        },
+        {
+          "date": 2023,
+          "rank": 12,
+          "mult": 0.99
+        },
+        {
+          "date": 2024,
+          "rank": 11,
+          "mult": 0.99
+        },
+        {
+          "date": 2025,
+          "rank": 11,
+          "mult": 1.56
+        },
+        {
+          "date": 2026,
+          "rank": 9,
+          "mult": 2.05
+        }
+      ],
+      "final_rank": 9,
+      "final_mult": 2.1
+    },
+    {
+      "name": "LG화학",
+      "values": [
+        {
+          "date": 2015,
+          "rank": 2,
+          "mult": 1.82
+        },
+        {
+          "date": 2016,
+          "rank": 2,
+          "mult": 1.45
+        },
+        {
+          "date": 2017,
+          "rank": 2,
+          "mult": 2.25
+        },
+        {
+          "date": 2018,
+          "rank": 2,
+          "mult": 1.93
+        },
+        {
+          "date": 2019,
+          "rank": 6,
+          "mult": 1.76
+        },
+        {
+          "date": 2020,
+          "rank": 3,
+          "mult": 4.58
+        },
+        {
+          "date": 2021,
+          "rank": 4,
+          "mult": 3.42
+        },
+        {
+          "date": 2022,
+          "rank": 3,
+          "mult": 3.33
+        },
+        {
+          "date": 2023,
+          "rank": 5,
+          "mult": 2.77
+        },
+        {
+          "date": 2024,
+          "rank": 8,
+          "mult": 1.39
+        },
+        {
+          "date": 2025,
+          "rank": 8,
+          "mult": 1.85
+        },
+        {
+          "date": 2026,
+          "rank": 10,
+          "mult": 1.48
+        }
+      ],
+      "final_rank": 10,
+      "final_mult": 1.5
+    },
+    {
+      "name": "NAVER",
+      "values": [
+        {
+          "date": 2015,
+          "rank": 9,
+          "mult": 0.9
+        },
+        {
+          "date": 2016,
+          "rank": 6,
+          "mult": 1.06
+        },
+        {
+          "date": 2017,
+          "rank": 8,
+          "mult": 1.19
+        },
+        {
+          "date": 2018,
+          "rank": 9,
+          "mult": 0.83
+        },
+        {
+          "date": 2019,
+          "rank": 8,
+          "mult": 1.27
+        },
+        {
+          "date": 2020,
+          "rank": 7,
+          "mult": 2.0
+        },
+        {
+          "date": 2021,
+          "rank": 7,
+          "mult": 2.59
+        },
+        {
+          "date": 2022,
+          "rank": 8,
+          "mult": 1.21
+        },
+        {
+          "date": 2023,
+          "rank": 9,
+          "mult": 1.53
+        },
+        {
+          "date": 2024,
+          "rank": 9,
+          "mult": 1.36
+        },
+        {
+          "date": 2025,
+          "rank": 10,
+          "mult": 1.66
+        },
+        {
+          "date": 2026,
+          "rank": 11,
+          "mult": 1.34
+        }
+      ],
+      "final_rank": 11,
+      "final_mult": 1.3
+    },
+    {
+      "name": "POSCO홀딩스",
+      "values": [
+        {
+          "date": 2015,
+          "rank": 12,
+          "mult": 0.59
+        },
+        {
+          "date": 2016,
+          "rank": 10,
+          "mult": 0.91
+        },
+        {
+          "date": 2017,
+          "rank": 9,
+          "mult": 1.17
+        },
+        {
+          "date": 2018,
+          "rank": 8,
+          "mult": 0.86
+        },
+        {
+          "date": 2019,
+          "rank": 11,
+          "mult": 0.83
+        },
+        {
+          "date": 2020,
+          "rank": 12,
+          "mult": 0.96
+        },
+        {
+          "date": 2021,
+          "rank": 12,
+          "mult": 0.97
+        },
+        {
+          "date": 2022,
+          "rank": 10,
+          "mult": 0.98
+        },
+        {
+          "date": 2023,
+          "rank": 8,
+          "mult": 1.76
+        },
+        {
+          "date": 2024,
+          "rank": 12,
+          "mult": 0.89
+        },
+        {
+          "date": 2025,
+          "rank": 12,
+          "mult": 1.08
+        },
+        {
+          "date": 2026,
+          "rank": 12,
+          "mult": 1.1
+        }
+      ],
+      "final_rank": 12,
+      "final_mult": 1.1
+    }
+  ]
+}

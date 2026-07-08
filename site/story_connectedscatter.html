@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대부분은 위로, 몇몇은 거꾸로 · 55년의 궤적</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">World Bank / Gapminder · 1952 → 2007</p>
+  <h1 class="headline">대부분은 위로,<br><span class="accent">몇몇은 거꾸로</span></h1>
+  <p class="subtitle">가로축은 소득(로그), 세로축은 기대수명. 각 선은 한 나라가 55년간 지나온 길이다.
+  스크롤하며 이야기를 따라가고, 차트 위에 마우스를 올려 142개국을 직접 살펴보세요.</p>
+</div></section>
+
+<div class="scrolly">
+  <figure><div id="chart"></div></figure>
+  <div class="steps">
+    <div class="step"><div class="card"><h3>모두가 오른쪽 위로</h3>
+      <p>142개국의 옅은 궤적. 지난 반세기, 세계는 대체로 <b>더 부유하고 더 오래 사는</b> 쪽으로 움직였다.</p></div></div>
+    <div class="step"><div class="card"><h3>가장 극적인 상승, 대한민국</h3>
+      <p>한국은 <span class="num">47세·$1천</span>에서 <span class="num">79세·$2만+</span>로. 중국과 함께 궤적이 가파르게 꺾여 올라간다.</p></div></div>
+    <div class="step"><div class="card"><h3>그러나 거꾸로 간 나라 — 보츠와나</h3>
+      <p>소득은 늘었는데 기대수명은 급락했다. <b>HIV/AIDS</b>가 곡선을 왼쪽 아래로 끌어내렸다.</p></div></div>
+    <div class="step"><div class="card"><h3>르완다, 1994</h3>
+      <p>제노사이드로 기대수명이 <span class="num">23세</span>까지 추락했다 — 한 해가 곡선을 수직으로 갈랐다.</p></div></div>
+    <div class="step"><div class="card"><h3>이제 직접 탐험하세요</h3>
+      <p>회색 선 <b>아무거나 마우스로</b> 짚어 보세요. 그 나라의 1952년과 2007년이 툴팁으로 뜹니다.</p></div></div>
+  </div>
+</div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">평균은 위로 향하지만, 진짜 이야기는 <b>곡선 위아래의 예외</b>들 —
+  같은 소득에서 더 오래, 혹은 더 짧게 산 나라들 — 에 있다.</p>
+  <p class="caption">옅은 회색 선은 142개국 전체 궤적(hover 가능), 색이 진한 선은 이야기의 주인공. 빈 점=1952년, 채운 점=2007년.</p>
+  <p class="source">출처: Gapminder / plotly datasets (1952–2007) · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>The Myth of the Criminal Immigrant — Anna Flagg (The Marshall Project), IIB Awards 2018 (Silver)</b></p>
+</div></section>
+
+<script type="module">
+import { renderConnectedScatter } from "./pieces/connectedscatter.js";
+import scrollama from "https://esm.sh/scrollama@3";
+const data = await fetch("../output/data/gapminder_ts.json").then(r => r.json());
+const api = renderConnectedScatter(document.querySelector("#chart"), data);
+
+const STEPS = [
+  { focus: [], annos: ["march"] },
+  { focus: ["Korea, Rep.", "China"], annos: ["march"] },
+  { focus: ["Botswana"], annos: ["botswana"] },
+  { focus: ["Rwanda"], annos: ["rwanda"] },
+  { focus: "all", annos: ["march", "botswana", "rwanda"] },
+];
+const scroller = scrollama();
+scroller.setup({ step: ".step", offset: 0.62 })
+  .onStepEnter(({ element, index }) => { element.classList.add("is-active"); api.focus(STEPS[index].focus); api.annotations(STEPS[index].annos); })
+  .onStepExit(({ element }) => element.classList.remove("is-active"));
+window.addEventListener("resize", scroller.resize);
+</script>
+</body>
+</html>

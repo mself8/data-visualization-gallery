@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터, 다시 보기 · 정송윤 데이터 시각화 갤러리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="site/css/tokens.css">
+<style>
+  .nav{ display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--line) }
+  .nav .brand{ font-weight:800; letter-spacing:-.01em; font-size:16px }
+  .nav .brand .dot{ color:var(--h-sk) }
+  .nav .rt{ color:var(--sub); font-size:13.5px }
+  .hero{ padding:80px 0 26px; max-width:820px }
+  .hero .headline{ margin:.12em 0 .3em }
+  .hero .lead{ font-size:19px; color:#3d424b }
+  .hero .src{ margin-top:18px; font-size:13px; color:var(--sub) }
+  .sec-label{ display:flex; align-items:baseline; gap:10px; margin:40px 0 22px }
+  .sec-label h2{ font-size:15px; font-weight:800; margin:0; letter-spacing:.02em }
+  .sec-label .cnt{ font-size:12px; color:#fff; background:var(--h-sk); border-radius:100px; padding:2px 10px; font-weight:700 }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:30px 24px }
+  .work{ display:block; transition:transform .16s ease }
+  .work:hover{ transform:translateY(-4px) }
+  .thumb{ position:relative; aspect-ratio:16/10; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:12px }
+  .thumb .tw{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center }
+  .thumb .tw svg{ position:absolute; top:50%; left:0; width:100%; transform:translateY(-50%) }
+  .thumb .tag{ position:absolute; top:10px; left:10px; z-index:2; font-size:11px; font-weight:700; color:#0b6; padding:3px 9px; border-radius:100px; background:rgba(255,255,255,.92); border:1px solid var(--line) }
+  .work h3{ font-size:17px; font-weight:700; margin:14px 2px 3px; letter-spacing:-.01em; color:var(--ink) }
+  .work p{ font-size:13.5px; color:var(--sub); margin:0 2px }
+  .work .cardref{ font-size:11.5px; color:#a79868; margin-top:5px }
+  footer{ margin-top:66px; border-top:1px solid var(--line); padding:34px 0 90px; color:var(--sub); font-size:13.5px }
+  footer b{ color:var(--ink) }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <span class="brand">정송윤<span class="dot">.</span> 데이터 시각화</span>
+    <span class="rt">서울시립대 공간정보공학</span>
+  </div>
+  <section class="hero">
+    <p class="kicker">Real-data Data Visualization · 20 works</p>
+    <h1 class="headline">데이터, <span class="accent">다시 보기</span></h1>
+    <p class="lead"><b>Information is Beautiful Awards</b> 수상작을 레퍼런스 삼아, 그 기법을 한국·세계의
+    <b>실제 데이터</b>로 다시 그렸습니다. 각 작품은 하나의 질문에 답하고, 원작을 크레딧으로 밝힙니다.</p>
+    <p class="src">데이터: KRX · USGS · World Bank · Gapminder · OpenFlights · 서울 열린데이터 · 영감: <a href="https://vis.hwpark.net/" style="color:var(--h-sk)">vis.hwpark.net</a></p>
+  </section>
+  <div class="sec-label"><h2>작품</h2><span class="cnt">20</span></div>
+  <div id="grid" class="grid"></div>
+  <footer>
+    <b>How it's made</b> — 파이썬으로 공개 데이터를 받아 JSON으로 가공하고, D3 · Observable Plot으로 렌더링합니다.
+    각 작품은 헤드라인(발견)·손주석·시각 위계·서사를 갖춘 에디토리얼 시각화이며, 카드를 누르면 전체 스토리로 이동합니다.
+    <br>© 2026 정송윤 · <a href="https://github.com/mself8" style="color:var(--h-sk)">github.com/mself8</a>
+  </footer>
+</div>
+
+<script type="module">
+import { initRankRace } from "./site/pieces/rank_race.js";
+import { renderMarketmap } from "./site/pieces/marketmap.js";
+import { renderGrowth } from "./site/pieces/growth.js";
+import { renderHeatmap } from "./site/pieces/heatmap.js";
+import { renderQuakeMap } from "./site/pieces/quakemap.js";
+import { renderBubble } from "./site/pieces/bubble.js";
+import { renderChoropleth } from "./site/pieces/choropleth.js";
+import { renderAssets } from "./site/pieces/assets.js";
+import { renderStream } from "./site/pieces/stream.js";
+import { renderBeeswarm } from "./site/pieces/beeswarm.js";
+import { renderVoronoi } from "./site/pieces/voronoi.js";
+import { renderConnectedScatter } from "./site/pieces/connectedscatter.js";
+import { renderDendrogram } from "./site/pieces/dendrogram.js";
+import { renderNetwork } from "./site/pieces/network.js";
+import { renderSankey } from "./site/pieces/sankey.js";
+import { renderFlightMap } from "./site/pieces/flightmap.js";
+import { renderStackedBars } from "./site/pieces/stackedbars.js";
+import { renderDuBois } from "./site/pieces/dubois.js";
+import { renderHexQuake } from "./site/pieces/hexquake.js";
+import { renderGapminderAnim } from "./site/pieces/gapminder_anim.js";
+
+const j = f => fetch("./output/data/" + f).then(r => r.json());
+const [rank, market, growthD, heat, quakes, gap, choro, assets, popstream, gapts, incflow, flights, world] =
+  await Promise.all(["growth_rank.json","marketmap.json","growth_series.json","kospi_heatmap.json","earthquakes.json","gapminder.json","choropleth.json","assets.json","pop_stream.json","gapminder_ts.json","income_flow.json","flights.json","countries-110m.json"].map(j));
+const T = { thumb: true };
+
+const PIECES = [
+  { href:"site/story_gapminder_anim.html", tag:"Animated ▶", title:"시간을 재생하면", sub:"움직이는 버블 · Gapminder 55년", ref:"Gapminder — Hans Rosling (Trendalyzer)", draw:e=>renderGapminderAnim(e,gapts,T) },
+  { href:"site/story_voronoi.html", tag:"Voronoi", title:"인류의 61%는 아시아에", sub:"Voronoi 구성도 · 세계 인구", ref:"What are your chances (SCMP, 2024)", draw:e=>renderVoronoi(e,gap,T) },
+  { href:"site/story_dubois.html", tag:"Du Bois", title:"인구는 아시아에, 부는 서구에", sub:"방사형 막대 · 대륙 소득격차", ref:"On Upward Mobility (Pudding, 2023 Gold)", draw:e=>renderDuBois(e,gap,T) },
+  { href:"site/story_connectedscatter.html", tag:"Connected", title:"대부분은 위로, 몇몇은 거꾸로", sub:"연결 산점도 · 소득×수명 55년", ref:"Myth of the Criminal Immigrant (2018 Silver)", draw:e=>renderConnectedScatter(e,gapts,T) },
+  { href:"site/story_quakemap.html", tag:"Point Map", title:"지구는 쉬지 않는다", sub:"점 지도 · USGS 지진", ref:"And the Earth Shakes (2023 Silver)", draw:e=>renderQuakeMap(e,quakes,world,T) },
+  { href:"site/story_network.html", tag:"Network", title:"국경의 그물", sub:"Force 네트워크 · 국경 인접", ref:"Zoonotic Web (2024 Gold)", draw:e=>renderNetwork(e,world,T) },
+  { href:"site/story_dendrogram.html", tag:"Dendrogram", title:"가장 굵은 가지", sub:"방사형 계통수 · 대륙→국가", ref:"The Collapse of Insects (2023 Gold)", draw:e=>renderDendrogram(e,gap,T) },
+  { href:"site/story_sankey.html", tag:"Sankey", title:"인류의 절반은 한 줄기에", sub:"Sankey · 대륙→소득그룹", ref:"HR Cross Functional Mobility (2023 Bronze)", draw:e=>renderSankey(e,incflow,T) },
+  { href:"site/story_flightmap.html", tag:"Flow Map", title:"하늘길, 세 곳에서 빛나다", sub:"Arc 흐름지도 · 항공 노선", ref:"Bussed Out (2018 Gold)", draw:e=>renderFlightMap(e,flights,world,T) },
+  { href:"site/story_stackedbars.html", tag:"Stacked", title:"아시아가 쌓아 올린 반세기", sub:"주석 스택바 · 대륙 인구", ref:"India's Electoral Journey (2024)", draw:e=>renderStackedBars(e,popstream,T) },
+  { href:"site/story_hexquake.html", tag:"Hexbin", title:"점을 모으면 보이는 것", sub:"헥스빈 집계 · 지진 밀도", ref:"kepler.gl (2018 Gold)", draw:e=>renderHexQuake(e,quakes,world,T) },
+  { href:"site/story_rank_race.html", tag:"Bump", title:"대장주 자리가 뒤집혔다", sub:"Bump · KRX 성장률 순위", ref:"Thunder Roads (2022 Gold)", draw:e=>initRankRace(e,rank,T) },
+  { href:"site/story_choropleth.html", tag:"Choropleth", title:"부의 지도", sub:"등치지역도 · 세계 소득", ref:"Moody's Office Vacancies (2024 Gold)", draw:e=>renderChoropleth(e,choro,world,T) },
+  { href:"site/story_bubble.html", tag:"Bubble", title:"부유할수록 오래 산다", sub:"버블 · 개발지표", ref:"Gapminder — Hans Rosling", draw:e=>renderBubble(e,gap,T) },
+  { href:"site/story_beeswarm.html", tag:"Beeswarm", title:"세계는 고르지 않다", sub:"비스웜 · 국가 소득 분포", ref:"This is a Teenager (2024 Gold)", draw:e=>renderBeeswarm(e,gap,T) },
+  { href:"site/story_stream.html", tag:"Streamgraph", title:"아시아가 부풀어 오른다", sub:"스트림그래프 · 세계 인구", ref:"Coins (2018 Silver)", draw:e=>renderStream(e,popstream,T) },
+  { href:"site/story_marketmap.html", tag:"Treemap", title:"두 회사가 시장의 절반을", sub:"트리맵 · KRX 시가총액", ref:"Map of the Market (Wattenberg, 1998)", draw:e=>renderMarketmap(e,market,T) },
+  { href:"site/story_growth.html", tag:"Line", title:"반도체는 갈아탔고, 검색은 제자리", sub:"로그 라인 · KRX 수정주가", ref:"—", draw:e=>renderGrowth(e,growthD,T) },
+  { href:"site/story_heatmap.html", tag:"Heatmap", title:"코스피의 리듬", sub:"월별 히트맵 · KOSPI", ref:"—", draw:e=>renderHeatmap(e,heat,T) },
+  { href:"site/story_assets.html", tag:"Line", title:"무엇에 넣었어야 했나", sub:"멀티라인 · 글로벌 자산", ref:"—", draw:e=>renderAssets(e,assets,T) },
+];
+
+const grid = document.getElementById("grid");
+for (const p of PIECES) {
+  const a = document.createElement("a");
+  a.className = "work"; a.href = p.href;
+  a.innerHTML = `<div class="thumb"><span class="tag">${p.tag}</span><div class="tw"></div></div>`
+    + `<h3>${p.title}</h3><p>${p.sub}</p>`
+    + (p.ref === "—" ? `<p class="cardref">원안 · original</p>` : `<p class="cardref">◦ ${p.ref}</p>`);
+  grid.appendChild(a);
+  try { p.draw(a.querySelector(".tw")); }
+  catch (err) { console.error("thumb", p.href, err); a.querySelector(".tw").innerHTML = ""; }
+}
+</script>
+</body>
+</html>

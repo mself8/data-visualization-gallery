@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하늘길, 세 곳에서 빛나다 · 세계 항공 노선 지도</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">OpenFlights · 전 세계 정기 항공 노선</p>
+  <h1 class="headline">세계의 하늘은 <span class="accent">세 곳</span>에서 뜨겁다</h1>
+  <p class="subtitle">전 세계 <b><span id="total">…</span>개</b> 정기 노선 가운데 가장 붐비는 상위 300개를
+  대권항로로 이었다. 선 하나가 노선 하나, 굵고 진할수록 편수가 많다.
+  북미·유럽·동아시아 세 지역이 그물처럼 촘촘히 타오른다.</p>
+</div></section>
+
+<div class="viz"><div id="chart"></div></div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">가장 붐비는 노선 <b>열에 여덟</b>은 대륙 안을 오간다.
+  대양을 건너 세 지역을 잇는 굵은 선은 드물지만, 그 가느다란 몇 가닥이 세계를 하나로 꿰맨다.</p>
+  <p class="caption">상위 300개 노선만 표시. 곡선은 지구본 위 두 도시의 최단경로(대권항로)이며,
+  굵기와 진하기는 운항 편수에 비례한다. 대양을 건너는 장거리 노선은 조금 더 밝게 그렸다.
+  붉은 점은 노선이 가장 많이 모이는 허브 공항.</p>
+  <p class="source">출처: OpenFlights · 지도: Natural Earth · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>Bussed Out — Nadieh Bremer & Shirley Wu (The Guardian US), IIB Awards 2018 (Gold)</b></p>
+</div></section>
+
+<script type="module">
+import { renderFlightMap } from "./pieces/flightmap.js";
+const [data, world] = await Promise.all([
+  fetch("../output/data/flights.json").then(r => r.json()),
+  fetch("../output/data/countries-110m.json").then(r => r.json()),
+]);
+const t = document.getElementById("total");
+if (t) t.textContent = data.count.toLocaleString();
+renderFlightMap(document.querySelector("#chart"), data, world);
+</script>
+</body>
+</html>

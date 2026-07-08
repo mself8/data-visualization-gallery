@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국경의 그물 · 세계 국경 인접망</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">Natural Earth 1:110m · 세계 국경 인접망</p>
+  <h1 class="headline">국경을 가장 많이 맞댄 나라, <span class="accent">러시아와 중국</span></h1>
+  <p class="subtitle">나라를 점으로, 서로 맞닿은 육지 국경을 선으로 이었다.
+  점이 크고 붉을수록 이웃한 나라가 많다 — 러시아·중국은 각각 <b>14개국</b>과 접한다.</p>
+</div></section>
+
+<div class="scrolly">
+  <figure><div id="chart"></div></figure>
+  <div class="steps">
+    <div class="step"><div class="card"><h3>세계를 잇는 국경의 그물</h3>
+      <p>나라는 점, 서로 맞닿은 <b>육지 국경</b>은 선. 점이 크고 붉을수록 이웃이 많다.
+      하나의 거대한 그물이 유라시아와 아프리카, 그리고 아메리카를 꿴다.</p></div></div>
+    <div class="step"><div class="card"><h3>그물의 심장 — 러시아·중국</h3>
+      <p>단 두 나라가 각각 <span class="num">14개국</span>과 국경을 맞댄다.
+      유라시아를 가로지르는 두 허브에서 국경선이 방사형으로 뻗어 나간다.</p></div></div>
+    <div class="step"><div class="card"><h3>촘촘히 얽힌 대륙, 아프리카</h3>
+      <p>곧게 그어진 국경을 따라 <b>50개국</b>이 서로 빽빽하게 맞닿았다.
+      콩고민주공화국(<span class="num">9개국</span>)을 필두로 탄자니아·니제르가 각 <span class="num">8개국</span>과 접하는 지역 허브다.</p></div></div>
+    <div class="step"><div class="card"><h3>그물 밖의 섬들</h3>
+      <p>육지 국경이 하나도 없는 <span class="num">21곳</span> — 일본·호주·뉴질랜드·아이슬란드…
+      이들은 어떤 선에도 걸리지 않고 홀로 떠 있다.</p></div></div>
+    <div class="step"><div class="card"><h3>이제 직접 짚어 보세요</h3>
+      <p>점 <b>아무거나 마우스로</b> 올려 보세요. 그 나라와 <b>맞닿은 이웃</b>,
+      그리고 몇 개국과 국경을 접하는지가 함께 밝아집니다.</p></div></div>
+  </div>
+</div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">이 그물에는 중심이 있다. <b>러시아와 중국이 각 14개국</b>과 국경을 맞대며 유라시아를 하나로 꿰고,
+  브라질·독일·콩고민주공화국이 그 뒤를 잇는다. 반면 육지 국경이 하나도 없는 <b>섬나라 21곳</b>은 이 그물에 들지 못한다.</p>
+  <p class="caption">점 = 나라, 선 = 서로 맞닿은 육지 국경. 점의 크기와 색은 이웃 국가 수(차수).
+  힘-방향 배치(force-directed)로, 많이 연결된 나라일수록 그물 한가운데로 모인다. 육지 국경이 없는 나라는 제외했다.</p>
+  <p class="source">출처: Natural Earth (1:110m) 국경 데이터 · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>Zoonotic Web — Liuhuaying Yang (Complexity Science Hub Vienna), IIB Awards 2024 (Gold)</b></p>
+</div></section>
+
+<script type="module">
+import { renderNetwork, AFRICA } from "./pieces/network.js";
+import scrollama from "https://esm.sh/scrollama@3";
+const data = await fetch("../output/data/countries-110m.json").then(r => r.json());
+const api = renderNetwork(document.querySelector("#chart"), data);
+
+const STEPS = [
+  { focus: "all", annos: ["hubs"] },                    // 전체 그물
+  { focus: ["Russia", "China"], annos: ["hubs"] },      // 러시아·중국 허브
+  { focus: AFRICA, annos: ["africa"] },                 // 아프리카 클러스터
+  { focus: [], annos: ["islands"] },                    // 섬나라(고립)
+  { focus: "all", annos: ["hubs"] },                    // 전체 + hover 안내
+];
+const scroller = scrollama();
+scroller.setup({ step: ".step", offset: 0.62 })
+  .onStepEnter(({ element, index }) => { element.classList.add("is-active"); api.focus(STEPS[index].focus); api.annotations(STEPS[index].annos); })
+  .onStepExit(({ element }) => element.classList.remove("is-active"));
+window.addEventListener("resize", scroller.resize);
+</script>
+</body>
+</html>

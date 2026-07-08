@@ -1,0 +1,12 @@
+# 데이터 시각화 포트폴리오 — 의존성
+# 설치:  pip install -r requirements.txt
+
+pandas
+numpy
+plotly            # 인터랙티브 차트 (HTML 내보내기)
+kaleido           # plotly 정적 이미지(PNG) 내보내기
+FinanceDataReader  # 한국 상장사 데이터 (시총/주가) — API 키 불필요
+
+# 아래는 각 대표작에서 필요할 때만 (README 참고)
+# OpenDartReader   # DART 재무제표 — 무료 인증키 필요
+# pydeck           # 따릉이 flow map (deck.gl)

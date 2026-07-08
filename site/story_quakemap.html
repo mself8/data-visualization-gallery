@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지구는 쉬지 않는다 · 세계 지진 지도</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">USGS · 최근 30일 · 규모 2.5+</p>
+  <h1 class="headline">지구는 <span class="accent">쉬지 않는다</span></h1>
+  <p class="subtitle">최근 한 달, 전 세계에서 <b><span id="cnt">…</span>번</b>의 지진이 기록됐다.
+  점 하나가 지진 하나, 크기와 색은 규모. 흩어진 듯한 점들이 <b>판의 경계</b>를 그린다.</p>
+</div></section>
+
+<div class="viz"><div id="chart"></div></div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">지진은 무작위가 아니다. 점들이 이어지는 곳이 곧 <b>지각판의 이음새</b> —
+  태평양을 둘러싼 <b>불의 고리</b>가 가장 뜨겁다.</p>
+  <p class="caption">규모 2.5 이상만 표시. 큰 지진일수록 크고 붉게. 데이터는 열 때마다 최신으로 갱신된다.</p>
+  <p class="source">출처: USGS Earthquake Catalog · 지도: Natural Earth · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>And the Earth Shakes — Attila Bátorfy & Krisztián Szabó (ATLO), IIB Awards 2023 (Silver)</b></p>
+</div></section>
+
+<script type="module">
+import { renderQuakeMap } from "./pieces/quakemap.js";
+const [data, world] = await Promise.all([
+  fetch("../output/data/earthquakes.json").then(r => r.json()),
+  fetch("../output/data/countries-110m.json").then(r => r.json()),
+]);
+document.getElementById("cnt").textContent = data.count.toLocaleString();
+renderQuakeMap(document.querySelector("#chart"), data, world);
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+/* ============================================================
+   에디토리얼 디자인 시스템 — 공통 토큰 & 스크롤리텔링 레이아웃
+   데이터 저널리즘 톤(따뜻한 화이트 배경 + 강한 타이포 위계)
+   ============================================================ */
+:root{
+  --bg:#faf8f3;         /* 따뜻한 near-white */
+  --ink:#16181d;
+  --sub:#6b7280;
+  --line:#e6e2d8;
+  --faint:#c9ccd3;      /* 비강조 라인/텍스트 */
+  --card:#fffefb;
+
+  /* 히어로 시그니처 색 (작품 공통 팔레트) */
+  --h-sk:#1c6dd0;       /* SK하이닉스 */
+  --h-sem:#e8590c;      /* 삼성전기 */
+  --h-samsung:#2f9e44;  /* 삼성전자 */
+  --h-fall:#d6336c;     /* 하락 강조(NAVER) */
+
+  --serif:"Georgia","Nanum Myeongjo","Times New Roman",serif;
+  --sans:"Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --maxw:1120px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ── 타이포 위계 ───────────────────────────── */
+.kicker{ text-transform:uppercase; letter-spacing:.16em; font-size:13px;
+  color:var(--sub); font-weight:700; margin:0 0 14px }
+.headline{ font-size:clamp(30px,5.2vw,54px); font-weight:800; letter-spacing:-.022em;
+  line-height:1.1; margin:.1em 0 .35em }
+.headline .accent{ color:var(--h-sk) }
+.subtitle{ font-size:clamp(17px,2.2vw,21px); color:#3d424b; font-weight:400;
+  max-width:46ch; margin:0 }
+.dek{ font-size:16px; color:#3d424b; max-width:60ch }
+.caption{ font-size:14.5px; color:#3d424b; max-width:60ch }
+.source{ font-size:12.5px; color:var(--sub); margin-top:10px }
+.takeaway{ border-left:3px solid var(--h-sk); padding:6px 0 6px 16px; margin:22px 0;
+  font-size:17px; color:#22262d }
+.reference{ font-size:12.5px; color:#9a8c66; margin-top:16px; padding-top:11px;
+  border-top:1px dotted var(--line) }
+.reference b{ color:#6b5f42; font-weight:600 }
+.reference a{ color:#6b5f42; text-decoration:underline }
+
+/* 공용 hover 툴팁 */
+.viz-tip{ position:fixed; z-index:9999; pointer-events:none; opacity:0; transition:opacity .12s ease;
+  background:#16181d; color:#f4f4f5; padding:8px 11px; border-radius:8px; max-width:250px;
+  font:12.5px/1.45 "Pretendard",sans-serif; white-space:pre-line; box-shadow:0 6px 22px rgba(0,0,0,.28) }
+.viz-tip b{ font-weight:700; color:#fff }
+
+/* ── 섹션 리듬 ─────────────────────────────── */
+.intro{ padding:96px 0 34px }
+.outro{ padding:24px 0 120px }
+
+/* ── 스크롤리텔링: sticky 그래픽 + 스텝 카드 ─── */
+.scrolly{ position:relative; margin:0 auto; max-width:1240px; padding:0 24px;
+  display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:44px; align-items:start }
+.scrolly figure{ position:sticky; top:0; height:100vh; margin:0;
+  display:flex; align-items:center; justify-content:center }
+.scrolly figure > div{ width:100% }
+.scrolly figure svg{ width:100%; height:auto; max-height:92vh; display:block }
+.steps{ position:relative }
+.step{ min-height:90vh; display:flex; align-items:center }
+.step:first-child{ min-height:64vh }
+.step .card{ pointer-events:auto; background:var(--card);
+  border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  max-width:380px; box-shadow:0 10px 34px rgba(20,22,28,.10) }
+.step .card h3{ margin:0 0 8px; font-size:19px; font-weight:800; letter-spacing:-.01em }
+.step .card p{ margin:0; font-size:15px; color:#3d424b }
+.step .card .num{ font-family:var(--mono); font-weight:700 }
+.step.is-active .card{ border-color:#cdd3db }
+
+/* 좁은 폭: 단일 컬럼 full-bleed — 차트 상단 고정(full-width) + 카드 하단 */
+@media (max-width:980px){
+  .scrolly{ grid-template-columns:1fr; gap:0; max-width:900px }
+  .scrolly figure{ height:60vh; top:0; align-items:flex-start; padding-top:12px }
+  .steps{ margin-top:2vh }
+  .step{ min-height:52vh; justify-content:center }
+  .step:first-child{ min-height:30vh }
+  .step .card{ max-width:520px; margin:0 auto;
+    background:rgba(255,254,251,.94); backdrop-filter:blur(3px) }
+}
+
+/* ── 정적 에디토리얼 차트 섹션 ─────────────── */
+.viz{ max-width:1000px; margin:10px auto 0; padding:0 24px }
+.viz figure{ margin:0 }
+.viz svg{ max-width:100%; height:auto; overflow:visible }
+.viz .plot-title{ font-weight:800; font-size:15px }
+
+/* ── 차트 내부 공통(SVG) ───────────────────── */
+.chart text{ font-family:var(--sans) }
+.axis-year text{ font-size:14px; fill:#6b7280 }
+.rank-tick text{ font-size:12px; fill:#aeb2ba; font-family:var(--mono) }
+.series-line{ fill:none; stroke-linecap:round; stroke-linejoin:round;
+  transition:opacity .5s ease, stroke-width .5s ease }
+.series-node{ transition:opacity .5s ease, r .3s ease }
+.series-label{ font-weight:700; font-size:14px; transition:opacity .5s ease }
+.series-label .mult{ font-family:var(--mono) }
+.anno{ transition:opacity .6s ease }
+.anno-text{ font-size:14px; font-weight:600 }
+.anno-lead{ stroke:#9aa0aa; stroke-width:1; stroke-dasharray:2 2 }

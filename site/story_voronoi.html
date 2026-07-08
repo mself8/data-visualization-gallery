@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인류의 61%는 아시아에 · 세계 인구 모자이크</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">Gapminder · 2007 · 142개국</p>
+  <h1 class="headline">세계 인구의 <span class="accent">61%</span>는 아시아에 있다</h1>
+  <p class="subtitle">62억 5천만 명을 인구 크기대로 자른 조각보. 한 조각이 한 나라, 색은 대륙이다.
+  스크롤로 이야기를 따라가고, 조각 위에 마우스를 올려 142개국을 직접 살펴보세요.</p>
+</div></section>
+
+<div class="scrolly">
+  <figure><div id="chart"></div></figure>
+  <div class="steps">
+    <div class="step"><div class="card"><h3>사람 수로 다시 그린 세계</h3>
+      <p>142개국을 인구 크기대로 자른 조각보. 한 조각이 한 나라, 색은 대륙이다. 땅의 넓이가 아니라 <b>사람의 수</b>로 세상을 그리면 이런 모양이 된다.</p></div></div>
+    <div class="step"><div class="card"><h3>인류의 61%, 아시아</h3>
+      <p>주황색으로 물든 한 덩어리가 세계의 절반을 넘는다. <b>아시아 한 대륙</b>에 인류 10명 중 6명이 산다.</p></div></div>
+    <div class="step"><div class="card"><h3>단 두 조각, 중국·인도</h3>
+      <p>그 아시아 안에서도 검은 테두리의 두 조각, <span class="num">중국·인도</span>가 세계 인구의 <span class="num">38.9%</span>. 두 나라가 화면을 지배한다.</p></div></div>
+    <div class="step"><div class="card"><h3>다음 세기의 대륙, 아프리카</h3>
+      <p>초록 조각들은 아직 세계의 <span class="num">15%</span> 남짓. 그러나 지금 <b>가장 빠르게 커지는</b> 대륙이다 — 이 조각보의 다음 모양을 바꿀 곳.</p></div></div>
+    <div class="step"><div class="card"><h3>이제 직접 탐험하세요</h3>
+      <p>조각 <b>아무거나 마우스로</b> 짚어 보세요. 그 나라의 대륙·인구·세계 점유율이 툴팁으로 뜹니다.</p></div></div>
+  </div>
+</div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">대륙으로 묶으면 <b>아시아 한 곳이 세계의 61%</b>, 그중 중국과 인도
+  두 나라만으로 <b>38.9%</b>다. 땅의 넓이가 아니라 사람의 수로 세상을 다시 그리면 무게중심이 옮겨간다.</p>
+  <p class="caption">가중 보로노이 트리맵 — 원을 인구에 비례하는 면적의 셀로 채운다.
+  굵은 선은 대륙 경계, 가는 선은 나라 경계. 셀의 크기가 곧 인구이며, 조각마다 hover로 세부를 볼 수 있다.</p>
+  <p class="source">출처: Gapminder / plotly datasets (2007) · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>What are your chances — Marcelo Duhalde &amp; Kaliz Lee (SCMP), IIB Awards 2024</b></p>
+</div></section>
+
+<script type="module">
+import { renderVoronoi } from "./pieces/voronoi.js";
+import scrollama from "https://esm.sh/scrollama@3";
+const data = await fetch("../output/data/gapminder.json").then(r => r.json());
+const api = renderVoronoi(document.querySelector("#chart"), data);
+
+const STEPS = [
+  { focus: "all", annos: [] },
+  { focus: ["아시아"], annos: ["asia"] },
+  { focus: ["China", "India"], annos: ["giants"] },
+  { focus: ["아프리카"], annos: ["africa"] },
+  { focus: "all", annos: ["giants"] },
+];
+const scroller = scrollama();
+scroller.setup({ step: ".step", offset: 0.62 })
+  .onStepEnter(({ element, index }) => { element.classList.add("is-active"); api.focus(STEPS[index].focus); api.annotations(STEPS[index].annos); })
+  .onStepExit(({ element }) => element.classList.remove("is-active"));
+window.addEventListener("resize", scroller.resize);
+</script>
+</body>
+</html>

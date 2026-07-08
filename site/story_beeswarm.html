@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세계는 고르지 않다 · 국가 소득 분포</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">World Bank / Gapminder · 2007</p>
+  <h1 class="headline">세계는 <span class="accent">고르지 않다</span></h1>
+  <p class="subtitle">각 점은 한 나라, 크기는 인구, 색은 대륙. 1인당 소득 축 위에 흩뿌리면
+  세계의 <b>부의 분포</b>가 벌떼처럼 드러난다.</p>
+</div></section>
+
+<div class="viz"><div id="chart"></div></div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">점들은 왼쪽(저소득)에 몰려 있지만, 인구가 큰 점들은 중간에 걸쳐 있다.
+  '평균'이 가리는 <b>격차</b>를, 분포는 숨기지 않는다.</p>
+  <p class="caption">비스웜: 겹치지 않게 밀어낸 점들로 개별 국가와 전체 분포를 동시에 본다.</p>
+  <p class="source">출처: Gapminder / World Bank (plotly datasets, 2007) · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>This is a Teenager — Alvin Chang (The Pudding), IIB Awards 2024 (Gold)</b></p>
+</div></section>
+
+<script type="module">
+import { renderBeeswarm } from "./pieces/beeswarm.js";
+const data = await fetch("../output/data/gapminder.json").then(r => r.json());
+renderBeeswarm(document.querySelector("#chart"), data);
+</script>
+</body>
+</html>

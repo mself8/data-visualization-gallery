@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반도체는 갈아탔고, 검색은 제자리였다 · 10년 성장 궤적</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">KRX · 2015 → 2026 · 누적 성장배수</p>
+  <h1 class="headline">반도체는 갈아탔고,<br><span class="accent">검색은 제자리</span>였다</h1>
+  <p class="subtitle">2015년 초 각 종목에 <b>1</b>을 넣었다면, 지금은 몇 배가 됐을까.
+  로그 눈금 위에서 10년의 궤적이 갈라진다.</p>
+</div></section>
+
+<div class="viz"><div id="chart"></div></div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">같은 10년, 같은 시장. 그러나 <b>SK하이닉스 45배</b>와 <b>NAVER 1.3배</b> 사이의 거리는
+  '무엇을 만드느냐'가 갈랐다.</p>
+  <p class="caption">회색 선은 맥락(셀트리온·KB금융·현대차·LG화학), 색이 있는 선은 이야기의 주인공. 배경 밴드는 코로나 쇼크·메모리 겨울·AI/HBM 랠리 구간.</p>
+  <p class="source">출처: KRX / FinanceDataReader · 수정주가 기준 · 제작 정송윤</p>
+</div></section>
+
+<script type="module">
+import { renderGrowth } from "./pieces/growth.js";
+const data = await fetch("../output/data/growth_series.json").then(r => r.json());
+renderGrowth(document.querySelector("#chart"), data);
+</script>
+</body>
+</html>

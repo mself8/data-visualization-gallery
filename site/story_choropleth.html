@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부의 지도 · 세계 1인당 소득</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+</head>
+<body>
+
+<section class="intro"><div class="wrap">
+  <p class="kicker">World Bank / Gapminder · 1인당 GDP</p>
+  <h1 class="headline">부의 <span class="accent">지도</span></h1>
+  <p class="subtitle">나라마다의 1인당 소득을 지도 위에 색으로 칠했다.
+  진할수록 부유한 나라. 부는 <b>지리를 따라</b> 무리 짓는다.
+  스크롤하며 이야기를 따라가고, 나라 위에 마우스를 올려 직접 살펴보세요.</p>
+</div></section>
+
+<div class="scrolly">
+  <figure><div id="chart"></div></figure>
+  <div class="steps">
+    <div class="step"><div class="card"><h3>색으로 칠한 부(富)</h3>
+      <p>한 칸이 한 나라. 색이 진할수록 1인당 소득이 높고, 회색은 데이터가 없는 나라다. 먼저 <b>지도 전체</b>를 눈에 담아 보자.</p></div></div>
+    <div class="step"><div class="card"><h3>진한 색이 뭉치는 곳</h3>
+      <p>가장 부유한 색은 <b>북미·서유럽·동아시아</b> 세 지역에 몰려 있다. 부는 흩어지지 않고 이웃끼리 무리 짓는다.</p></div></div>
+    <div class="step"><div class="card"><h3>옅게 남는 대륙</h3>
+      <p>반대로 <b>사하라 이남 아프리카</b>는 지도에서 가장 옅다. 대부분 1인당 소득 <span class="num">$1천~2천</span>대에 머문다.</p></div></div>
+    <div class="step"><div class="card"><h3>양 끝의 대비</h3>
+      <p>최상위 <span class="num">노르웨이 $49,357</span>, 최하위 <span class="num">콩고민주공화국 $278</span>. 같은 세계 안에서 소득 격차는 <b>약 180배</b>다.</p></div></div>
+    <div class="step"><div class="card"><h3>이제 직접 짚어 보세요</h3>
+      <p>나라 <b>아무 곳이나 마우스로</b> 올려 보세요. 그 나라의 이름과 1인당 GDP가 툴팁으로 뜹니다.</p></div></div>
+  </div>
+</div>
+
+<section class="outro"><div class="wrap">
+  <p class="takeaway">부유한 색은 북미·서유럽·동아시아 일부에 뭉치고, 사하라 이남 아프리카는 옅게 남는다.
+  국경선이 아니라 <b>색의 경계</b>가 세계의 진짜 분단선이다.</p>
+  <p class="caption">색은 1인당 GDP(로그 눈금). 회색은 데이터가 없는 나라.</p>
+  <p class="source">출처: Gapminder / World Bank · 지도: Natural Earth · 제작 정송윤</p>
+  <p class="reference">◦ 레퍼런스: <b>Moody's – Office Vacancies Data Story — Moody's, IIB Awards 2024 (Gold)</b></p>
+</div></section>
+
+<script type="module">
+import { renderChoropleth, GROUPS } from "./pieces/choropleth.js";
+import scrollama from "https://esm.sh/scrollama@3";
+const [data, world] = await Promise.all([
+  fetch("../output/data/choropleth.json").then(r => r.json()),
+  fetch("../output/data/countries-110m.json").then(r => r.json()),
+]);
+const api = renderChoropleth(document.querySelector("#chart"), data, world);
+
+const STEPS = [
+  { focus: "all",           annos: [] },
+  { focus: GROUPS.wealthy,  annos: ["wealthy"] },
+  { focus: GROUPS.africa,   annos: ["africa"] },
+  { focus: GROUPS.contrast, annos: ["contrast"] },
+  { focus: "all",           annos: [] },
+];
+const scroller = scrollama();
+scroller.setup({ step: ".step", offset: 0.62 })
+  .onStepEnter(({ element, index }) => { element.classList.add("is-active"); api.focus(STEPS[index].focus); api.annotations(STEPS[index].annos); })
+  .onStepExit(({ element }) => element.classList.remove("is-active"));
+window.addEventListener("resize", scroller.resize);
+</script>
+</body>
+</html>

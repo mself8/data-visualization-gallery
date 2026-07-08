@@ -1,0 +1,7 @@
+.DS_Store
+**/.DS_Store
+# 사용자가 내려받는 원본 CSV (B용)
+/data/
+# 로컬 파이썬 환경
+.venv/
+__pycache__/
